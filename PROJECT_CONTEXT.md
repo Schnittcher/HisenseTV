@@ -46,7 +46,9 @@ Client Socket (TLS, bei neueren Fernsehern mit Client-Zertifikat, Port 36669) un
 
 - Lokale Prüfungen: `symcon-check`, PHPUnit in `tests/` (Client Socket als Fixture, Timer lösen die Stubs nicht aus)
 - Praxistests: `symcon-dev` mit einem echten Fernseher
-- Webseite: offen
+- Store-Bundle-ID: `schnittcher.info.ips.hisensetv`
+- Forum-Thread: https://community.symcon.de/t/modul-hisensetv-vidaa/145389
+- Webseite: veröffentlicht, https://deinsmarthome.info/module/hisensetv/
 
 ## Bekannte Risiken und offene Fragen
 
