@@ -1,0 +1,12 @@
+{
+    "id": "{417BD50E-B209-4CD3-A790-CEBCB2C5768D}",
+    "author": "Kai Schnittcher",
+    "name": "HisenseTV",
+    "url": "https://github.com/Schnittcher/HisenseTV",
+    "compatibility": {
+        "version": "9.0"
+    },
+    "version": "1.0.0",
+    "build": 0,
+    "date": 0
+}

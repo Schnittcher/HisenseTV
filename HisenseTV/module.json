@@ -1,0 +1,19 @@
+{
+    "id": "{95AC2B34-4316-49B9-80F6-7CFF7A814B62}",
+    "name": "HisenseTV",
+    "type": 3,
+    "vendor": "Hisense",
+    "aliases": [
+        "Hisense TV",
+        "VIDAA"
+    ],
+    "parentRequirements": [
+        "{79827379-F36E-4ADA-8A95-5F8D1DC92FA9}"
+    ],
+    "childRequirements": [],
+    "implemented": [
+        "{018EF6B5-AB94-40C6-AA53-46943E824ACF}"
+    ],
+    "prefix": "HISENSE",
+    "url": "https://github.com/Schnittcher/HisenseTV"
+}

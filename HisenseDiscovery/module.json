@@ -1,0 +1,14 @@
+{
+    "id": "{D1C7078A-23E8-489F-ACED-3919557853CA}",
+    "name": "HisenseDiscovery",
+    "type": 5,
+    "vendor": "Hisense",
+    "aliases": [
+        "Hisense TV Discovery"
+    ],
+    "parentRequirements": [],
+    "childRequirements": [],
+    "implemented": [],
+    "prefix": "HISENSE",
+    "url": "https://github.com/Schnittcher/HisenseTV"
+}

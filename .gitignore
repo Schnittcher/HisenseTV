@@ -1,0 +1,9 @@
+.DS_Store
+.idea/
+Thumbs.db
+vendor/
+.certs/
+docs/adr/
+docs/FORUM_POST.md
+.phpunit.result.cache
+.php-cs-fixer.cache
