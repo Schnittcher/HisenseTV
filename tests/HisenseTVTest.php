@@ -363,6 +363,23 @@ class HisenseTVTest extends TestCase
         $this->assertSame([], $this->runQueue());
     }
 
+    public function testOldConnectionDoesNotEndWakeUp(): void
+    {
+        $this->start();
+        ClientSocketStub::$sent = '';
+        $this->publish('/remoteapp/mobile/broadcast/platform_service/actions/tvsleep', '');
+        $this->assertStringEndsWith("\xE0\x00", ClientSocketStub::$sent);
+
+        HISENSE_LaunchApp($this->instanceID, 'Video App');
+        $this->state(['statetype' => 'livetv']);
+        $this->assertFalse($this->value('Power'));
+        $this->assertSame([], $this->runQueue());
+
+        $this->connect(true);
+        $this->state(['statetype' => 'remote_launcher']);
+        $this->assertSame([['launchapp', '{"appId":"3","name":"Video App","url":"video"}']], $this->runQueue());
+    }
+
     public function testPowerOffCancelsPendingTarget(): void
     {
         $this->start();

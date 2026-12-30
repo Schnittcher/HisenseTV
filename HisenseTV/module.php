@@ -591,7 +591,8 @@ class HisenseTV extends IPSModuleStrict
     {
         $data = json_decode($JSONString, true);
         $bytes = hex2bin((string) ($data['Buffer'] ?? ''));
-        if ($bytes === false || $bytes === '') {
+        //Nach dem Abmelden können noch Reste der alten Verbindung eintreffen. Sie sagen nichts über den Fernseher aus.
+        if ($bytes === false || $bytes === '' || $this->getState() === self::STATE_CLOSED) {
             return '';
         }
         $this->SetBuffer('LastReceive', (string) $this->getTime());
@@ -606,6 +607,9 @@ class HisenseTV extends IPSModuleStrict
         }
         $this->SetBuffer('Rx', bin2hex($buffer));
         foreach ($packets as $packet) {
+            if ($this->getState() === self::STATE_CLOSED) {
+                break;
+            }
             $this->handlePacket($packet);
         }
         $this->updateTile();
@@ -853,8 +857,9 @@ class HisenseTV extends IPSModuleStrict
                 $this->handleVolume(is_array($data) ? $data : []);
                 break;
             case 'tvsleep':
-                //Der Fernseher geht in den tiefen Schlaf und nimmt über diese Verbindung nichts mehr an.
-                $this->setOffline();
+                //Der Fernseher geht in den tiefen Schlaf und nimmt über diese Verbindung nichts mehr an. Bliebe sie offen,
+                //würde er beim nächsten Aufwecken kurz antworten und sie dann trennen, ein gewähltes Ziel ginge verloren.
+                $this->Reconnect();
                 $this->SetSleepTimer(0);
                 break;
             case 'state':
@@ -1472,6 +1477,7 @@ class HisenseTV extends IPSModuleStrict
         if (!$this->isParentConfigured() || IPS_HasChanges($parentID)) {
             return;
         }
+        $this->sendBytes(HisenseMQTT::disconnect());
         //Solange der Fernseher noch startet, meldet der Client Socket einen Fehler. Das ist hier der Normalfall.
         @IPS_ApplyChanges($parentID);
     }
